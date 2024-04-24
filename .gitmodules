@@ -1,0 +1,3 @@
+[submodule "src/csm"]
+	path = src/csm
+	url = https://github.com/AlexKaravaev/csm
