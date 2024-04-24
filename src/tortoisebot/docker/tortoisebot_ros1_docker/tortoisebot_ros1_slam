@@ -1,0 +1,27 @@
+# Start from Gazebo base image
+FROM tortoisebot-ros1-gazebo
+
+# Make a catkin workspace
+WORKDIR /catkin_ws/src
+
+SHELL [ "/bin/bash" , "-c" ]
+
+# Build workspace
+# RUN source /opt/ros/noetic/setup.bash \
+# && cd /catkin_ws \
+# && catkin_make \
+# && source /catkin_ws/devel/setup.bash
+
+COPY ./tortoisebot/tortoisebot_slam/launch/mapping.launch /catkin_ws/src/tortoisebot/tortoisebot_slam/launch/maapping.launch
+COPY ./tortoisebot/tortoisebot_slam/viz/mapping.rviz /catkin_ws/src/tortoisebot/tortoisebot_slam/viz/mapping.rviz
+
+WORKDIR /catkin_ws
+
+# Build your ROS packages
+RUN /bin/bash -c "source /opt/ros/noetic/setup.bash; cd /catkin_ws; catkin_make"
+
+# Source the workspace every time a new shell is opened in the container
+RUN echo source /catkin_ws/devel/setup.bash >> ~/.bashrc
+
+# Set the entry point to start a bash shell
+CMD ["/bin/bash"]

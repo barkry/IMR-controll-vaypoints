@@ -1,0 +1,19 @@
+version: '3'
+services:
+
+  tortoisebot:
+    image: tortoisebot_ros2_real_v1:latest
+    container_name: tortoisebot-ros2
+    network_mode: host
+    ipc: host
+    privileged: true
+    devices:
+      - /dev/ttyUSB0:/dev/ttyUSB0
+      - /dev/mem
+    volumes:
+      - /var/lib/theconstruct.rrl:/var/lib/theconstruct.rrl
+    environment:
+      - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+      - CYCLONEDDS_URI=file:///var/lib/theconstruct.rrl/cyclonedds.xml
+      - FASTRTPS_DEFAULT_PROFILES_FILE=/var/lib/theconstruct.rrl/fastdds_husarnet.xml
+    command: bash -c "source /ros2_ws/install/setup.bash && ros2 launch tortoisebot_bringup bringup.launch.py"
