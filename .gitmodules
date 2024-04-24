@@ -1,3 +1,6 @@
 [submodule "src/csm"]
 	path = src/csm
 	url = https://github.com/AlexKaravaev/csm
+[submodule "src/YDLidar-SDK"]
+	path = src/YDLidar-SDK
+	url = https://github.com/YDLIDAR/YDLidar-SDK.git

@@ -31,7 +31,9 @@ def generate_launch_description():
     gazebo_launch_dir = os.path.join(
         get_package_share_directory("tortoisebot_gazebo"), "launch"
     )
-    
+    ydlidar_launch_dir = os.path.join(
+        get_package_share_directory("ydlidar"), "launch"
+    )
     default_model_path = os.path.join(pkg_share, "models/urdf/tortoisebot.xacro")
     default_rviz_config_path = os.path.join(pkg_share, "rviz/sensors.rviz")
     use_sim_time = LaunchConfiguration("use_sim_time")
@@ -60,6 +62,20 @@ def generate_launch_description():
         launch_arguments={"use_sim_time": use_sim_time}.items(),
     )
 
+    ydlidar_launch_cmd = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(ydlidar_launch_dir, "ydlidar_launch.py")
+        ),
+        condition=IfCondition(PythonExpression(["not ", use_sim_time])),
+        launch_arguments={"use_sim_time": use_sim_time}.items(),
+    )
+
+    differential_drive_node = Node(
+        package="tortoisebot_firmware",
+        condition=IfCondition(PythonExpression(["not ", use_sim_time])),
+        executable="differential.py",
+        name="differential_drive_publisher",
+    )
     camera_node = Node(
         package="camera_ros",
         condition=IfCondition(PythonExpression(["not ", use_sim_time])),
@@ -122,6 +138,8 @@ def generate_launch_description():
             state_publisher_launch_cmd,
             robot_state_publisher_node,
             joint_state_publisher_node,
+            ydlidar_launch_cmd,
+            differential_drive_node,
             gazebo_launch_cmd,
             camera_node,
         ]
