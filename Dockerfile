@@ -17,6 +17,7 @@ RUN apt install -y \
     ros-humble-slam-toolbox \
     nano 
 # Create workspace
+# Create workspace
 RUN mkdir -p /root/magisterka/src
 WORKDIR /root/magisterka
 RUN echo "source /opt/ros/humble/setup.sh" >> ~/.bashrc
