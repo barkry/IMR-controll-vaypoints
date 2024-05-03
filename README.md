@@ -4,7 +4,7 @@
 
 ## Clone repository
 ```bash
-git clone https://github.com/Breakage20/Nieomija.git
+git clone --recursive https://github.com/Breakage20/Nieomija.git
 git submodule update
 ```
 
