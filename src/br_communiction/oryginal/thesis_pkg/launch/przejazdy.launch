@@ -1,0 +1,16 @@
+<launch>
+	
+ 	<!-- Uruchamia planner -->
+    <node pkg="teb_local_planner" type="test_optim_node" name="main_planner" output="screen" />
+	<!-- Uruchamia Model Robota -->
+	<node pkg="controller" type="Robot_model_node" name="main_robot" output="screen" />
+	<!-- Uruchamia Controller -->
+	<node pkg="controller" type="controller_node" name="main_controller" output="screen" />
+	<!-- Uruchamia okno zmianny parametrow w serwerze dynamicznej rekonfiguracji -->
+	<node pkg="rqt_reconfigure" type="rqt_reconfigure" name="rqt_reconfigure" output="screen" />
+	<!-- Uruchamia publishera przeszkod -->
+	<node pkg="thesis_pkg" type="obstacle_publisher_node" name="obstacle_publisher_node" output="screen" />
+	<!-- Uruchamia wizualizacje powyzszego -->
+	<node pkg="rviz" type="rviz" name="rviz" args="-d $(find thesis_pkg)/cfg/przejazdy.rviz" />
+	
+</launch>

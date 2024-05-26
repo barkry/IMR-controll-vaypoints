@@ -4,3 +4,7 @@
 [submodule "src/YDLidar-SDK"]
 	path = src/YDLidar-SDK
 	url = https://github.com/YDLIDAR/YDLidar-SDK.git
+[submodule "src/mav_comm"]
+	path = src/mav_comm
+	url = https://github.com/ethz-asl/mav_comm.git
+	branch = ros2
