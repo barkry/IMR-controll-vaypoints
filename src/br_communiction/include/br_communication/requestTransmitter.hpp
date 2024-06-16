@@ -1,6 +1,6 @@
 #include "std_msgs/msg/float64.hpp"
-#include "requestResponse.hpp"
-#include "tcpClient.hpp"
+#include "requestResponse.h"
+#include "tcpClient.h"
 
 namespace MM
 {

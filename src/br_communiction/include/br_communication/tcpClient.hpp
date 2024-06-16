@@ -1,3 +1,10 @@
+//#include <stdio.h>
+//#include <sys/types.h>
+//#include <sys/socket.h>
+//#include <netinet/in.h>
+//#include <netdb.h>
+//#include <arpa/inet.h>
+
 #include <string>
 
 namespace MM
@@ -5,9 +12,7 @@ namespace MM
     class TCPclient
     {
         public:
-                TCPclient(std::string server_address, int server_port, int send_size, int recv_size);
-        bool sendData(unsigned char* data, size_t size);
-        bool receiveData(unsigned char* data, size_t size);
+            TCPclient(std::string server_address, int server_portno, int sendBytesCnt, int receiveBytesCnt);
 
             void connectToServer();
 			void disconnect();

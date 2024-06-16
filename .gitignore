@@ -1,0 +1,19 @@
+# Ignorowanie plików i katalogów tworzonych przez narzędzia budowania
+build/
+install/
+log/
+
+# Ignorowanie plików generowanych przez system
+.DS_Store
+Thumbs.db
+
+# Ignorowanie plików tymczasowych tworzonych przez edytory
+*~
+*.swp
+.vscode/
+
+# Ignorowanie plików binarnych i obiektów
+*.o
+*.a
+*.so
+*.exe

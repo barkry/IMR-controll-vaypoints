@@ -1,59 +1,57 @@
 #include "br_communication/cyclicTransmitter.hpp"
-#include "std_msgs/msg/float64.hpp"
+#include "br_communication/float64uni.hpp"
 #include "mav_msgs/msg/actuators.hpp"
-#include <vector>
-#include <cstring>
+#include "std_msgs/msg/float64.hpp"
 
-namespace MM
+mav_msgs::msg::Actuators MM::CyclicTransmitter::Update(std_msgs::msg::Float64* torqueCmd, std_msgs::msg::Float64* velCmd, int cnt)
 {
-    CyclicTransmitter::CyclicTransmitter(std::string server_address, int server_port, int actuatorsCnt)
-        : TCPclient(server_address, server_port, actuatorsCnt * 2 * 8, actuatorsCnt * 2 * 8)
+    mav_msgs::msg::Actuators act;
+    if (Send(torqueCmd, velCmd, cnt))
+        act = Receive();
+    return act;
+}
+
+bool MM::CyclicTransmitter::Send(std_msgs::msg::Float64* torqueCmd, std_msgs::msg::Float64* velCmd, int cnt)
+{
+    MM::Float64Uni fu;   		
+    fu.f64.data = torqueCmd[0].data;
+    for (int k = 0; k < 8; k++)
+        txBuffer[k] = fu.bytes[k];
+    fu.f64.data = torqueCmd[1].data;
+    for (int k = 0; k < 8; k++)
+        txBuffer[k + 8] = fu.bytes[k];
+
+    fu.f64.data = velCmd[0].data;
+    for (int k = 0; k < 8; k++)
+        txBuffer[k + 16] = fu.bytes[k];
+    fu.f64.data = velCmd[1].data;
+    for (int k = 0; k < 8; k++)
+        txBuffer[k + 24] = fu.bytes[k];
+    return sendData();
+}
+
+mav_msgs::msg::Actuators MM::CyclicTransmitter::Receive()
+{
+    mav_msgs::msg::Actuators res;
+    std_msgs::msg::Float64 angle;
+    std_msgs::msg::Float64 vel;    
+    
+    if (receiveData())
     {
-        this->actuatorsCnt = actuatorsCnt;
-    }
-
-    bool CyclicTransmitter::Send(std_msgs::msg::Float64* torqueCmd, std_msgs::msg::Float64* velCmd, int cnt)
-    {
-        if (cnt != actuatorsCnt) return false;
-
-        std::vector<unsigned char> buffer(actuatorsCnt * 2 * 8);
-
-        for (int i = 0; i < actuatorsCnt; ++i)
+        MM::Float64Uni fu;   		
+    	
+        for (int i = 0; i < 2; i++)
         {
-            std::memcpy(&buffer[i * 16], &torqueCmd[i].data, 8);
-            std::memcpy(&buffer[i * 16 + 8], &velCmd[i].data, 8);
+            for (int k = 0; k < 8; k++)
+                fu.bytes[k] = rxBuffer[k + (16 * i)];
+            angle.data = fu.f64.data;
+            res.angles.push_back(angle.data);
+    			
+            for (int k = 0; k < 8; k++)
+                fu.bytes[k] = rxBuffer[k + 8 + (16 * i)];
+            vel.data = fu.f64.data;
+            res.angular_velocities.push_back(vel.data);     
         }
-
-        return sendData(buffer.data(), buffer.size());
     }
-
-    mav_msgs::msg::Actuators CyclicTransmitter::Receive()
-    {
-        std::vector<unsigned char> buffer(actuatorsCnt * 2 * 8);
-        mav_msgs::msg::Actuators actuators;
-
-        if (receiveData(buffer.data(), buffer.size()))
-        {
-            actuators.angles.resize(actuatorsCnt);
-            actuators.angular_velocities.resize(actuatorsCnt);
-
-            for (int i = 0; i < actuatorsCnt; ++i)
-            {
-                std::memcpy(&actuators.angles[i], &buffer[i * 16], 8);
-                std::memcpy(&actuators.angular_velocities[i], &buffer[i * 16 + 8], 8);
-            }
-        }
-
-        return actuators;
-    }
-
-    mav_msgs::msg::Actuators CyclicTransmitter::Update(std_msgs::msg::Float64* torqueCmd, std_msgs::msg::Float64* velCmd, int cnt)
-    {
-        if (Send(torqueCmd, velCmd, cnt))
-        {
-            return Receive();
-        }
-
-        return mav_msgs::msg::Actuators();
-    }
+    return res;
 }

@@ -1,49 +1,43 @@
 #include "rclcpp/rclcpp.hpp"
-#include "br_communication/srv/GetInputsState.hpp"
-#include "br_communication/srv/GetWheelsStatus.hpp"
+#include "br_interfaces/srv/get_inputs_state.hpp"
+#include "br_interfaces/srv/get_wheels_status.hpp"
+#include <cstdlib>
 
 int main(int argc, char **argv)
 {
-  rclcpp::init(argc, argv);
-  auto node = rclcpp::Node::make_shared("plc_servicer_tester");
+    rclcpp::init(argc, argv);
+    auto node = rclcpp::Node::make_shared("plc_servicer_tester");
 
-  auto client = node->create_client<br_communication::srv::GetInputsState>("GetInputsState");
-  auto client2 = node->create_client<br_communication::srv::GetWheelsStatus>("GetWheelsStatus");
+    auto client = node->create_client<br_interfaces::srv::GetInputsState>("GetInputsState");
+    auto client2 = node->create_client<br_interfaces::srv::GetWheelsStatus>("GetWheelsStatus");
 
-  auto request = std::make_shared<br_communication::srv::GetInputsState::Request>();
-  auto request2 = std::make_shared<br_communication::srv::GetWheelsStatus::Request>();
-
-  while (!client->wait_for_service(std::chrono::seconds(1))) {
-    if (!rclcpp::ok()) {
-      RCLCPP_ERROR(rclcpp::get_logger("rclcpp"), "Interrupted while waiting for the service. Exiting.");
-      return 0;
+    while (!client->wait_for_service(std::chrono::seconds(1))) {
+        RCLCPP_INFO(node->get_logger(), "Waiting for 'GetInputsState' service to appear...");
     }
-    RCLCPP_INFO(rclcpp::get_logger("rclcpp"), "Waiting for service to appear...");
-  }
 
-  while (!client2->wait_for_service(std::chrono::seconds(1))) {
-    if (!rclcpp::ok()) {
-      RCLCPP_ERROR(rclcpp::get_logger("rclcpp"), "Interrupted while waiting for the service. Exiting.");
-      return 0;
+    while (!client2->wait_for_service(std::chrono::seconds(1))) {
+        RCLCPP_INFO(node->get_logger(), "Waiting for 'GetWheelsStatus' service to appear...");
     }
-    RCLCPP_INFO(rclcpp::get_logger("rclcpp"), "Waiting for service to appear...");
-  }
 
-  auto future_result = client->async_send_request(request);
-  auto future_result2 = client2->async_send_request(request2);
+    auto request = std::make_shared<br_interfaces::srv::GetInputsState::Request>();
+    auto request2 = std::make_shared<br_interfaces::srv::GetWheelsStatus::Request>();
 
-  if (rclcpp::spin_until_future_complete(node, future_result2) == rclcpp::FutureReturnCode::SUCCESS) {
-    RCLCPP_INFO(node->get_logger(), "Wheels status: %d", static_cast<int>(future_result2.get()->status));
-  } else {
-    RCLCPP_ERROR(node->get_logger(), "Failed to call 'GetWheelsStatus' service");
-  }
+    auto response_future2 = client2->async_send_request(request2);
+    if (rclcpp::spin_until_future_complete(node, response_future2) == rclcpp::FutureReturnCode::SUCCESS) {
+        auto response2 = response_future2.get();
+        RCLCPP_INFO(node->get_logger(), "Wheels status: %d", (int)response2->status);
+    } else {
+        RCLCPP_ERROR(node->get_logger(), "Failed to call 'GetWheelsStatus' service");
+    }
 
-  if (rclcpp::spin_until_future_complete(node, future_result) == rclcpp::FutureReturnCode::SUCCESS) {
-    RCLCPP_INFO(node->get_logger(), "Inputs: %d", static_cast<int>(future_result.get()->inputs));
-  } else {
-    RCLCPP_ERROR(node->get_logger(), "Failed to call 'GetInputsState' service");
-  }
+    auto response_future = client->async_send_request(request);
+    if (rclcpp::spin_until_future_complete(node, response_future) == rclcpp::FutureReturnCode::SUCCESS) {
+        auto response = response_future.get();
+        RCLCPP_INFO(node->get_logger(), "Inputs: %d", (int)response->inputs);
+    } else {
+        RCLCPP_ERROR(node->get_logger(), "Failed to call 'GetInputsState' service");
+    }
 
-  rclcpp::shutdown();
-  return 0;
+    rclcpp::shutdown();
+    return 0;
 }

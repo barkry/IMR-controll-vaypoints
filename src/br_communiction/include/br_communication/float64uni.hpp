@@ -11,7 +11,7 @@ union Float64Uni
     
     Float64Uni()
     {
-        std::memset(this, 0, sizeof(Float64Uni));
+        memset(this, 0, sizeof(Float64Uni));
     }
 };
 

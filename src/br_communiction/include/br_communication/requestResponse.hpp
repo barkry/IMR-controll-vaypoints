@@ -10,7 +10,7 @@ struct RequestResponse
     
     RequestResponse()
     {
-        std::memset(this, 0, sizeof(RequestResponse));
+        memset(this, 0, sizeof(RequestResponse));
     }
 };
 

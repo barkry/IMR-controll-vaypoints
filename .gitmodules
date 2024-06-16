@@ -8,3 +8,13 @@
 	path = src/mav_comm
 	url = https://github.com/ethz-asl/mav_comm.git
 	branch = ros2
+
+[submodule "src/sick/sick_safetyscanners2"]
+	path = src/sick/sick_safetyscanners2
+	url = https://github.com/SICKAG/sick_safetyscanners2
+[submodule "src/sick/safetyscanners_base"]
+	path = src/sick/safetyscanners_base
+	url = https://github.com/SICKAG/sick_safetyscanners_base
+[submodule "src/sick/safetyscanners2_interfaces"]
+	path = src/sick/safetyscanners2_interfaces
+	url = https://github.com/SICKAG/sick_safetyscanners2_interfaces
