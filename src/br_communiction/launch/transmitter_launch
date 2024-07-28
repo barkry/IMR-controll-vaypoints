@@ -1,0 +1,16 @@
+from launch import LaunchDescription
+from launch_ros.actions import Node
+
+def generate_launch_description():
+    return LaunchDescription([
+        Node(
+            package='br_communication',
+            executable='br_communication_server',
+            name='br_communication_server',
+            output='screen',
+            parameters=[
+                # Dodaj tutaj swoje parametry, jeśli są potrzebne
+            ]
+        ),
+        # Możesz dodać więcej węzłów tutaj, jeśli jest to potrzebne
+    ])

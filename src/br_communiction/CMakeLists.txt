@@ -29,16 +29,16 @@ include_directories(
 
 # Add executables
 add_executable(${PROJECT_NAME}_node src/br_node.cpp src/cyclicTransmitter.cpp src/tcpClient.cpp)
-#add_executable(${PROJECT_NAME}_server src/plcServicer.cpp src/requestTransmitter.cpp src/tcpClient.cpp)
+add_executable(${PROJECT_NAME}_server src/plcServicer.cpp src/requestTransmitter.cpp src/tcpClient.cpp)
 
 # Specify dependencies for targets
 ament_target_dependencies(${PROJECT_NAME}_node rclcpp std_msgs geometry_msgs mav_msgs br_interfaces)
-#ament_target_dependencies(${PROJECT_NAME}_server rclcpp std_msgs geometry_msgs mav_msgs br_interfaces)
+ament_target_dependencies(${PROJECT_NAME}_server rclcpp std_msgs geometry_msgs mav_msgs br_interfaces)
 
 # Install targets
 install(TARGETS
   ${PROJECT_NAME}_node
-  #${PROJECT_NAME}_server
+  ${PROJECT_NAME}_server
   DESTINATION lib/${PROJECT_NAME}
 )
 

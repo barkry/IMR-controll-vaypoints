@@ -17,12 +17,13 @@ std::shared_ptr<rclcpp::Node> node;
 
 void cyclicCallback(const br_interfaces::msg::WheelsVelocity::SharedPtr pcdata)
 {
-      torqueCmd[0].data = 0;
-      torqueCmd[1].data = 0;
+      torqueCmd[0].data = 0.0;
+      torqueCmd[1].data = 0.0;
 
       velCmd[0].data = pcdata->w_l;
       velCmd[1].data = pcdata->w_r;
-      
+      std::cout<<velCmd[0].data<<std::endl;
+
       lastCmdUpdate = node->now();
 }
 
@@ -68,7 +69,7 @@ int main(int argc, char **argv)
       {
           br_interfaces::msg::EncData msg;
           msg.wheel_l_enc_state = cyclicResponse.angles[0];
-          msg.wheel_r_enc_state = cyclicResponse.angles[1];	  
+          msg.wheel_r_enc_state = cyclicResponse.angles[1];
           pub_enc->publish(msg);
           
           br_interfaces::msg::WheelsVelocity vmsg;

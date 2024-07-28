@@ -1,13 +1,13 @@
 #include "rclcpp/rclcpp.hpp"
-#include "br_interfaces/srv/get_inputs_state.hpp"
+#include "br_interfaces/srv/get_inputs_states.hpp"
 #include "br_interfaces/srv/get_wheels_status.hpp"
 #include "br_communication/requestTransmitter.hpp"
 
 unsigned char fakeOutputs[10];
 unsigned char fakeRegisters[32*8];
 
-bool getInputs(const std::shared_ptr<br_interfaces::srv::GetInputsState::Request> req,
-               std::shared_ptr<br_interfaces::srv::GetInputsState::Response> res)
+bool getInputs(const std::shared_ptr<br_interfaces::srv::GetInputsStates::Request> req,
+               std::shared_ptr<br_interfaces::srv::GetInputsStates::Response> res)
 {
     std::cout << "GetInputsState service started" << std::endl;
     MM::RequestTransmitter rtrans("10.0.0.2", 12011, 267, 172);
@@ -44,7 +44,7 @@ int main(int argc, char **argv)
     rclcpp::init(argc, argv);
     auto node = rclcpp::Node::make_shared("plc_servicer");
 
-    auto service1 = node->create_service<br_interfaces::srv::GetInputsState>("GetInputsState", &getInputs);
+    auto service1 = node->create_service<br_interfaces::srv::GetInputsStates>("GetInputsStates", &getInputs);
     auto service2 = node->create_service<br_interfaces::srv::GetWheelsStatus>("GetWheelsStatus", &getWheelsStatus);
 
     RCLCPP_INFO(node->get_logger(), "PLC control services inited");

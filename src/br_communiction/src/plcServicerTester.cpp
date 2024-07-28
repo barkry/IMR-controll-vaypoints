@@ -1,5 +1,5 @@
 #include "rclcpp/rclcpp.hpp"
-#include "br_interfaces/srv/get_inputs_state.hpp"
+#include "br_interfaces/srv/get_inputs_states.hpp"
 #include "br_interfaces/srv/get_wheels_status.hpp"
 #include <cstdlib>
 
