@@ -18,3 +18,7 @@
 [submodule "src/sick/safetyscanners2_interfaces"]
 	path = src/sick/safetyscanners2_interfaces
 	url = https://github.com/SICKAG/sick_safetyscanners2_interfaces
+[submodule "src/nav2"]
+	path = src/nav2
+	url = https://github.com/ros-navigation/navigation2.git
+	branch = humble
