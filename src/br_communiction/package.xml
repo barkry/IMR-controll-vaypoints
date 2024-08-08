@@ -3,7 +3,7 @@
   <name>br_communication</name>
   <version>0.0.0</version>
   <description>The br_communication package</description>
-  <maintainer email="your-email@example.com">Your Name</maintainer>
+  <maintainer email="blazej135g@gmail.com">blazej</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

@@ -1,0 +1,4 @@
+diff_drive_odometry:
+  ros__parameters:
+    wheel_radius: 0.05  # Default value is 0.05 meters
+    wheel_base: 0.3     # Default value is 0.3 meters
