@@ -23,6 +23,7 @@ ament_python_install_package(${PROJECT_NAME})
 install(PROGRAMS
   scripts/fake_odom.py
   scripts/robot_controller.py
+  scripts/fake_scan.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

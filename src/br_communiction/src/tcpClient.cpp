@@ -56,7 +56,7 @@ namespace MM
             int n = read(sockfd, rxBuffer, receiveBytesCnt);
             if (n >= 0)
             {
-                std::cout << "bytes received: " << n << std::endl;
+                //std::cout << "bytes received: " << n << std::endl;
                 return true;
             }
             else

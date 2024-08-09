@@ -41,8 +41,8 @@ int main(int argc, char **argv)
         "real_controller/cmd_wheels_vel", 1, cyclicCallback);
     rclcpp::Rate loop_rate(100);
     
-    torqueCmd[0].data = 0.0;
-    torqueCmd[1].data = 0.0;
+    torqueCmd[0].data = 1.0;
+    torqueCmd[1].data = 1.0;
     velCmd[0].data = 0.0;
     velCmd[1].data = 0.0;
     rclcpp::Duration cmdTimeoutDuration(1,0);	

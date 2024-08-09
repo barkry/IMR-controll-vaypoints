@@ -1,0 +1,126 @@
+<?xml version="1.0" ?>
+<robot name="basic_diff_drive_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<material name="grey">
+  <color rgba="0.300 0.300 0.300 1.000"/>
+</material>
+
+<material name="black">
+  <color rgba="0.000 0.000 0.000 1.000"/>
+</material>
+
+<material name="blue">
+  <color rgba="0.000 0.000 1.000 1.000"/>
+</material>
+  <!-- Base Link -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.2" /> <!-- Center of mass at the middle of the robot body -->
+      <mass value="10.0" /> <!-- Arbitrary mass -->
+      <inertia ixx="0.1" ixy="0.0" ixz="0.0" iyy="0.1" iyz="0.0" izz="0.1" /> <!-- Inertia values with all components -->
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.2" rpy="0 0 0" />
+      <geometry>
+        <box size="0.7 0.35 0.4" />
+      </geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.2" rpy="0 0 0" />
+      <geometry>
+        <box size="0.7 0.35 0.4" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Left Wheel -->
+  <link name="left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="1.0" /> <!-- Arbitrary mass -->
+      <inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01" /> <!-- Inertia values with all components -->
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.14" length="0.05" />
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.14" length="0.05" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Right Wheel -->
+  <link name="right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="1.0" /> <!-- Arbitrary mass -->
+      <inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.01" /> <!-- Inertia values with all components -->
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.14" length="0.05" />
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.14" length="0.05" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Scanner -->
+  <link name="scaner">
+    <inertial>
+      <origin xyz="0 0 0.09" /> <!-- Center of mass at the center of the scanner -->
+      <mass value="2.0" /> <!-- Arbitrary mass -->
+      <inertia ixx="0.02" ixy="0.0" ixz="0.0" iyy="0.02" iyz="0.0" izz="0.02" /> <!-- Inertia values with all components -->
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.09" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.075" length="0.18" />
+      </geometry>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.09" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.075" length="0.18" />
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint between base_link and left_wheel -->
+  <joint name="left_wheel_joint" type="fixed">
+    <origin xyz="0.2 0.35 0.07" rpy="0 0 0"/> <!-- Lowered height to align with base_link bottom -->
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- Joint between base_link and right_wheel -->
+  <joint name="right_wheel_joint" type="fixed">
+    <origin xyz="0.2 -0.35 0.07" rpy="0 0 0"/> <!-- Lowered height to align with base_link bottom -->
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- Joint between base_link and scanner -->
+  <joint name="scaner_joint" type="fixed">
+    <origin xyz="0.35 0 0.2" rpy="0 0 0"/> <!-- Positioned at the front of the robot, 0.245m from the center of base_link -->
+    <parent link="base_link"/>
+    <child link="scaner"/>
+  </joint>
+
+</robot>

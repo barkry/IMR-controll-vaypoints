@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-
+pi=3.14
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float64
@@ -17,7 +17,7 @@ class DiffDriveOdometry(Node):
         
         self.declare_parameter('wheel_radius', 0.14)
         self.declare_parameter('wheel_base', 0.49)
-        self.declare_parameter('encoder_resolution', 1)
+        self.declare_parameter('encoder_resolution', 10000)
 
         self.encoder_resolution = self.get_parameter('encoder_resolution').value
         self.wheel_radius = self.get_parameter('wheel_radius').value
@@ -40,13 +40,18 @@ class DiffDriveOdometry(Node):
         self.left_encoder_sub = self.create_subscription(Float64, '/encoders/left', self.left_encoder_callback, 10)
         self.right_encoder_sub = self.create_subscription(Float64, '/encoders/right', self.right_encoder_callback, 10)
         self.wheel_vel_pub = self.create_publisher(Float64, '/wheels_velocity', 10)
+        self.wheell_vel_pub = self.create_publisher(Float64, '/encoders/left', 5)
+        self.wheelr_vel_pub = self.create_publisher(Float64, '/encoders/right', 5)
+        self.wheel_pos_l=0
+        self.wheel_pos_r=0
+
 
         # Publisher for odometry
         self.odom_pub = self.create_publisher(Odometry, '/odom', 10)
         
         # TF broadcaster
         self.tf_broadcaster = TransformBroadcaster(self)
-        self.cmd_vel_sub = self.create_subscription(Twist, '/cmd_vel', self.cmd_vel_callback, 10)
+        self.cmd_vel_sub = self.create_subscription(Twist, '/cmd_vel1', self.cmd_vel_callback, 10)
 
         self.timer = self.create_timer(0.1, self.update_odometry)  # 10 Hz
         self.reset_odom_srv = self.create_service(Empty, '/odometry/reset_odometry', self.reset_odometry_callback)
@@ -59,24 +64,23 @@ class DiffDriveOdometry(Node):
         
     def calculate_odometry(self):
         # Calculate the difference in encoder readings
-        # delta_left = self.left_encoder - self.prev_left_encoder
-        # delta_right = self.right_encoder - self.prev_right_encoder
-        delta_left = self.left_encoder-self.prev_left_encoder
-        delta_right = self.right_encoder-self.prev_right_encoder
+        delta_left = self.left_encoder - self.prev_left_encoder
+        delta_right = self.right_encoder - self.prev_right_encoder
+
         # Update previous encoder readings
-        # self.prev_left_encoder = self.left_encoder
-        # self.prev_right_encoder = self.right_encoder
-        
+        self.prev_left_encoder = self.left_encoder
+        self.prev_right_encoder = self.right_encoder
+
         # Calculate the distance each wheel has traveled
-        distance_left = delta_left * self.wheel_radius
-        distance_right = delta_right * self.wheel_radius
-        
+        distance_left = delta_left * 2 * pi * self.wheel_radius
+        distance_right = delta_right * 2 * pi * self.wheel_radius
+
         # Calculate the average distance traveled
         distance = (distance_left + distance_right) / 2.0
-        
+
         # Calculate the change in orientation
         delta_theta = (distance_right - distance_left) / self.wheel_base
-        
+
         # Update the robot's position and orientation
         self.x += distance * cos(self.theta)
         self.y += distance * sin(self.theta)
@@ -87,7 +91,7 @@ class DiffDriveOdometry(Node):
         
         odom = Odometry()
         odom.header.stamp = self.get_clock().now().to_msg()
-        odom.header.frame_id = 'odom'  # Modified frame_id
+        odom.header.frame_id = 'odom'  # Modified frame_idscan
         
         # Set the position
         odom.pose.pose.position.x = self.x
@@ -123,25 +127,25 @@ class DiffDriveOdometry(Node):
         base_link.header.stamp = self.get_clock().now().to_msg()
         base_link.header.frame_id = 'odom'  # Modified frame_id
         base_link.child_frame_id = 'base_link'  # Moving frame
-        scaner = TransformStamped()
-        scaner.header.stamp = self.get_clock().now().to_msg()
-        scaner.header.frame_id = 'base_link'  # Modified frame_id
-        scaner.child_frame_id = 'scaner'  # Moving frame
-        scaner.transform.translation.z = 0.35
 
         self.tf_broadcaster.sendTransform(map)
         self.tf_broadcaster.sendTransform(base_link)
-        self.tf_broadcaster.sendTransform(scaner)
 
         # Publish the odometry message
         self.odom_pub.publish(odom)
        
     def cmd_vel_callback(self, msg):
         left_wheel_velocity, right_wheel_velocity = self.twist_to_wheels_velocity(msg)
-        wheel_vel_msg = Float64()
-        wheel_vel_msg.data = left_wheel_velocity * 1000 + right_wheel_velocity
-        self.wheel_vel_pub.publish(wheel_vel_msg)
-    
+        left_wheel_velocity_msg = Float64()
+        right_wheel_velocity_msg = Float64()
+        self.wheel_pos_l+=left_wheel_velocity*5
+        self.wheel_pos_r+=right_wheel_velocity*5
+
+        left_wheel_velocity_msg.data = self.wheel_pos_l
+        right_wheel_velocity_msg.data = self.wheel_pos_r
+        self.wheell_vel_pub.publish(left_wheel_velocity_msg)
+        # self.wheel_vel_pub.publish(wheel_vel_msg)
+        self.wheelr_vel_pub.publish(right_wheel_velocity_msg)    
     def twist_to_wheels_velocity(self, twist):
         v = twist.linear.x  # Linear velocity
         omega = twist.angular.z  # Angular velocity
