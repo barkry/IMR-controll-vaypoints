@@ -24,6 +24,7 @@ install(PROGRAMS
   scripts/fake_odom.py
   scripts/robot_controller.py
   scripts/fake_scan.py
+  scripts/scan_repub.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

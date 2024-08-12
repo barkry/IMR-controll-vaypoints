@@ -42,35 +42,35 @@ def generate_launch_description():
         ),
 
         # Launch robot_state_publisher
-        Node(
-            package="robot_state_publisher",
-            executable="robot_state_publisher",
-            name="robot_state_publisher",
-            output="screen",
-            parameters=[
-                {
-                    "use_sim_time": False,
-                    "robot_description": Command(
-                        [
-                            "xacro ",
-                            LaunchConfiguration("xacro_file"),
-                        ]
-                    ),
-                }
-            ],  # Set to True if using simulation time
-        ),
+        # Node(
+        #     package="robot_state_publisher",
+        #     executable="robot_state_publisher",
+        #     name="robot_state_publisher",
+        #     output="screen",
+        #     parameters=[
+        #         {
+        #             "use_sim_time": True,
+        #             "robot_description": Command(
+        #                 [
+        #                     "xacro ",
+        #                     LaunchConfiguration("xacro_file"),
+        #                 ]
+        #             ),
+        #         }
+        #     ],  # Set to True if using simulation time
+        # ),
 
         # Launch RViz
-        Node(
-            package="rviz2",
-            executable="rviz2",
-            name="rviz2",
-            output="screen",
-            arguments=['-d', rviz_config_file],
-            parameters=[
-                {"use_sim_time": False}
-            ]
-        ),
+        # Node(
+        #     package="rviz2",
+        #     executable="rviz2",
+        #     name="rviz2",
+        #     output="screen",
+        #     arguments=['-d', rviz_config_file],
+        #     parameters=[
+        #         {"use_sim_time": False}
+        #     ]
+        # ),
 
         # Node(
         #     package='robot_hw',

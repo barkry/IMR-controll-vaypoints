@@ -148,5 +148,8 @@ def generate_launch_description():
             gazebo_launch_cmd,
             camera_node,
             ydlidar_launch_cmd,
-        ]
+            
+            
+            
+
     )

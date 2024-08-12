@@ -71,13 +71,13 @@ def generate_launch_description():
 
     declare_slam_cmd = DeclareLaunchArgument(
         'slam',
-        default_value='off',
+        default_value='sync',
         choices=['off', 'sync', 'async'],
         description='Whether to run a SLAM')
 
     declare_localization_cmd = DeclareLaunchArgument(
         'localization',
-        default_value='false',
+        default_value='true',
         choices=['true', 'false'],
         description='Whether to run localization')
 

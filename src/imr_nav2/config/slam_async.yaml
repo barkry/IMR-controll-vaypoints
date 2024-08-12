@@ -13,13 +13,14 @@ slam_toolbox:
     odom_frame: odom
     map_frame: map
     base_frame: base_link
-    scan_topic: /scan
+    scan_topic: /scan1
     mode: mapping
 
     debug_logging: false
-    throttle_scans: 1
+    throttle_scans: 3  # Increase throttle to reduce processing load
+    scan_queue_size: 25  # Increase queue size to handle bursty scan data
     transform_publish_period: 0.02 #if 0 never publishes odometry
-    map_update_interval: 0.5
+    map_update_interval: 0.1 # Update the map less frequently
     resolution: 0.1
     max_laser_range: 5.0 #for rastering images
     minimum_time_interval: 0.5

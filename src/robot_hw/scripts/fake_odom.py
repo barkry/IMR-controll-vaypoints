@@ -9,7 +9,7 @@ class MockupPublisher(Node):
         super().__init__('Robot_Controlller_Mockup')
         self.left_wheel_pub = self.create_publisher(Float64, '/encoders/left', 10)
         self.right_wheel_pub = self.create_publisher(Float64, '/encoders/right', 10)
-        self.timer = self.create_timer(1.0, self.publish_mockup_values)  # Publish every second
+        self.timer = self.create_timer(0.04, self.publish_mockup_values)  # Publish every second
         self.cmd_vel_sub = self.create_subscription(Float64, '/wheels_velocity', self.cmd_vel_callback, 10)
 
         self.last_l=0
@@ -27,7 +27,7 @@ class MockupPublisher(Node):
         self.left_wheel_pub.publish(left_wheel_value)
         self.right_wheel_pub.publish(right_wheel_value)
         
-        # self.get_logger().info(f'Publishing: Left Wheel: {left_wheel_value.data}, Right Wheel: {right_wheel_value.data}')
+        self.get_logger().info(f'Publishing: Left Wheel: {left_wheel_value.data}, Right Wheel: {right_wheel_value.data}')
 
 
     def cmd_vel_callback(self, msg):
