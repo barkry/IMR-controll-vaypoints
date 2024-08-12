@@ -18,8 +18,8 @@ class MockupPublisher(Node):
     def publish_mockup_values(self):
         left_wheel_value = Float64()
         right_wheel_value = Float64()
-        self.last_l=self.last_l+100.0
-        self.last_r=self.last_r+100.0
+        self.last_l=0.0
+        self.last_r=0.0
         # Generate mockup values
         left_wheel_value.data = self.last_l
         right_wheel_value.data = self.last_r

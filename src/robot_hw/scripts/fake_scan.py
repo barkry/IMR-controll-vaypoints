@@ -22,8 +22,8 @@ class FakeScanPublisher(Node):
         scan.header.frame_id = 'scaner'
 
     # Angle settings
-        scan.angle_min = -math.pi / 3  # -45 degrees
-        scan.angle_max = math.pi / 3   # 45 degrees
+        scan.angle_min = -math.pi / 2  # -45 degrees
+        scan.angle_max = math.pi / 2   # 45 degrees
         scan.angle_increment = math.pi / 180  # 1 degree
 
     # Range settings

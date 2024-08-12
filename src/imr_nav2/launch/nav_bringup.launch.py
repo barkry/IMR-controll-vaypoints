@@ -71,7 +71,7 @@ def generate_launch_description():
 
     declare_slam_cmd = DeclareLaunchArgument(
         'slam',
-        default_value='sync',
+        default_value='off',
         choices=['off', 'sync', 'async'],
         description='Whether to run a SLAM')
 

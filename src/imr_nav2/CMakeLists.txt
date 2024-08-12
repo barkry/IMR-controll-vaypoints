@@ -26,7 +26,7 @@ install(PROGRAMS
 
 # Install other directories (launch, config)
 install(
-  DIRECTORY launch config maps
+  DIRECTORY launch config maps config1
   DESTINATION share/${PROJECT_NAME}
 )
 

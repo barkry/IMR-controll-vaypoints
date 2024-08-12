@@ -17,7 +17,7 @@ class DiffDriveOdometry(Node):
         
         self.declare_parameter('wheel_radius', 0.14)
         self.declare_parameter('wheel_base', 0.49)
-        self.declare_parameter('encoder_resolution', 10000)
+        self.declare_parameter('encoder_resolution', 3600)
 
         self.encoder_resolution = self.get_parameter('encoder_resolution').value
         self.wheel_radius = self.get_parameter('wheel_radius').value
@@ -39,9 +39,9 @@ class DiffDriveOdometry(Node):
         # Subscribers for encoder readings
         self.left_encoder_sub = self.create_subscription(Float64, '/encoders/left', self.left_encoder_callback, 10)
         self.right_encoder_sub = self.create_subscription(Float64, '/encoders/right', self.right_encoder_callback, 10)
-        self.wheel_vel_pub = self.create_publisher(Float64, '/wheels_velocity', 10)
-        self.wheell_vel_pub = self.create_publisher(Float64, '/encoders/left', 5)
-        self.wheelr_vel_pub = self.create_publisher(Float64, '/encoders/right', 5)
+        # self.wheel_vel_pub = self.create_publisher(Float64, '/wheels_velocity', 10)
+        # self.wheell_vel_pub = self.create_publisher(Float64, '/encoders/left', 5)
+        # self.wheelr_vel_pub = self.create_publisher(Float64, '/encoders/right', 5)
         self.wheel_pos_l=0
         self.wheel_pos_r=0
 
@@ -63,29 +63,29 @@ class DiffDriveOdometry(Node):
         self.right_encoder = msg.data / self.encoder_resolution
         
     def calculate_odometry(self):
-        # Calculate the difference in encoder readings
-        delta_left = self.left_encoder - self.prev_left_encoder
-        delta_right = self.right_encoder - self.prev_right_encoder
-
+         # Calculate the difference in encoder readings
+        # delta_left = self.left_encoder - self.prev_left_encoder
+        # delta_right = self.right_encoder - self.prev_right_encoder
+        delta_left = self.left_encoder-self.prev_left_encoder
+        delta_right = self.right_encoder-self.prev_right_encoder
         # Update previous encoder readings
-        self.prev_left_encoder = self.left_encoder
-        self.prev_right_encoder = self.right_encoder
+        # self.prev_left_encoder = self.left_encoder
+        # self.prev_right_encoder = self.right_encoder
 
         # Calculate the distance each wheel has traveled
-        distance_left = delta_left * 2 * pi * self.wheel_radius
-        distance_right = delta_right * 2 * pi * self.wheel_radius
+        distance_left = delta_left * self.wheel_radius*2*pi
+        distance_right = delta_right * self.wheel_radius*2*pi
 
         # Calculate the average distance traveled
         distance = (distance_left + distance_right) / 2.0
 
         # Calculate the change in orientation
         delta_theta = (distance_right - distance_left) / self.wheel_base
-
         # Update the robot's position and orientation
-        self.x += distance * cos(self.theta)
-        self.y += distance * sin(self.theta)
-        self.theta += delta_theta
-        
+        self.x = distance * cos(delta_theta)
+        self.y = distance * sin(delta_theta)
+        self.theta = delta_theta
+
     def publish_odometry(self):
         # Create an Odometry message
         
@@ -138,6 +138,8 @@ class DiffDriveOdometry(Node):
         left_wheel_velocity, right_wheel_velocity = self.twist_to_wheels_velocity(msg)
         left_wheel_velocity_msg = Float64()
         right_wheel_velocity_msg = Float64()
+
+
         self.wheel_pos_l+=left_wheel_velocity*5
         self.wheel_pos_r+=right_wheel_velocity*5
 
