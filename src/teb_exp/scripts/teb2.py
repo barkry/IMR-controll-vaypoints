@@ -36,7 +36,7 @@ class PathRecorder(Node):
 
         self.local_path_sub = self.create_subscription(
             Path,
-            '/local_plan',  # Replace with your actual topic
+            '/plan',  # Replace with your actual topic
             self.local_path_callback,
             10
         )
