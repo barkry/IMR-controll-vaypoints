@@ -81,6 +81,13 @@ controller_server:
       # simulate_ahead_time: 1.0
 
       plugin: "teb_local_planner::TebLocalPlannerROS"
+ # other existing teb parameters
+      via_points_topic: "/via_points"
+      via_points_ordered: true
+      weight_via_point: 100.0
+      max_via_points: 10
+
+
       debug_trajectory_details: True
      
       
@@ -196,7 +203,7 @@ planner_server:
     use_sim_time: True
     planner_plugins: ["GridBased"]
     GridBased:
-      plugin: "nav2_navfn_planner/NavfnPlanner"
+      plugin: "teb_local_planner::TebLocalPlannerROS"
       tolerance: 0.5
       use_astar: false
       allow_unknown: true

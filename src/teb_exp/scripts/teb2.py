@@ -13,6 +13,11 @@ class PathRecorder(Node):
         self.via_points = []
         self.local_path = []
 
+        self.initial_pose_saved = False
+        self.goal_pose_saved = False
+        self.via_points_saved = False
+        self.local_path_saved = False
+
         self.initial_pose_sub = self.create_subscription(
             PoseStamped,
             '/initialpose',  # Replace with your actual topic
@@ -28,8 +33,8 @@ class PathRecorder(Node):
         )
 
         self.via_points_sub = self.create_subscription(
-            PoseStamped,
-            '/via_point',  # Replace with your actual topic
+            Path,
+            '/via_points',  # Replace with your actual topic
             self.via_point_callback,
             10
         )
@@ -42,20 +47,29 @@ class PathRecorder(Node):
         )
 
     def initial_pose_callback(self, msg):
-        self.initial_pose = self.pose_to_dict(msg.pose)
-        self.save_data()
+        if not self.initial_pose_saved:
+            self.initial_pose = self.pose_to_dict(msg.pose)
+            self.initial_pose_saved = True
+            self.save_data()
 
     def goal_pose_callback(self, msg):
-        self.goal_pose = self.pose_to_dict(msg.pose)
-        self.save_data()
+        if not self.goal_pose_saved:
+            self.goal_pose = self.pose_to_dict(msg.pose)
+            self.goal_pose_saved = True
+            self.save_data()
 
     def via_point_callback(self, msg):
-        self.via_points.append(self.pose_to_dict(msg.pose))
-        self.save_data()
+        if not self.via_points_saved:
+            # Save only the first set of via points received
+            self.via_points = [self.pose_to_dict(pose_stamped.pose) for pose_stamped in msg.poses]
+            self.via_points_saved = True
+            self.save_data()
 
     def local_path_callback(self, msg):
-        self.local_path = [self.pose_to_dict(pose.pose) for pose in msg.poses]
-        self.save_data()
+        if not self.local_path_saved:
+            self.local_path = [self.pose_to_dict(pose.pose) for pose in msg.poses]
+            self.local_path_saved = True
+            self.save_data()
 
     def pose_to_dict(self, pose: Pose):
         return {
