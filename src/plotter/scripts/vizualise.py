@@ -19,9 +19,9 @@ def plot_path(path):
     
     plt.figure()
     plt.plot(x_coords, y_coords, marker='o', linestyle='-', color='b')
-    plt.title('Robot Path')
-    plt.xlabel('X position (meters)')
-    plt.ylabel('Y position (meters)')
+    plt.title('Ścieżka przejazdu robota')
+    plt.xlabel('X [m]')
+    plt.ylabel('Y [m]')
     plt.grid(True)
     plt.axis('equal')  # Equal scaling for both axes
     plt.show()

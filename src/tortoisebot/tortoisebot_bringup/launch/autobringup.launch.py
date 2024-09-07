@@ -36,7 +36,12 @@ def generate_launch_description():
             os.path.join(rviz_launch_dir, 'state_publisher.launch.py')),
             launch_arguments={'use_sim_time':use_sim_time}.items())
 
- 
+  gazebo_launch_cmd=IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(gazebo_launch_dir, 'gazebo.launch.py')),
+            condition=IfCondition(use_sim_time),
+            launch_arguments={'use_sim_time':use_sim_time}.items())
+
   navigation_launch_cmd=IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(navigation_dir, 'navigation.launch.py')),
@@ -115,13 +120,18 @@ def generate_launch_description():
         parameters=[{'use_sim_time': use_sim_time},
                     {'autostart': True},
                     {'node_names': ['map_server']}]),
-            
+
     rviz_launch_cmd,
+    state_publisher_launch_cmd,
+    robot_state_publisher_node,
+    joint_state_publisher_node,
+    ydlidar_launch_cmd,
+    differential_drive_node,
     # odometry_node,
+    gazebo_launch_cmd,
     navigation_launch_cmd, 
     cartographer_launch_cmd,  
-        
+    camera_node
 
   ]
 )
-

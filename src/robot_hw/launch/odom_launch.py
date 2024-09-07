@@ -84,4 +84,16 @@ def generate_launch_description():
             name='Robot_Controller',
             output='screen',
         ),
+        Node(
+            package='robot_hw',
+            executable='fake_odom.py',
+            name='BR_Node',
+            output='screen',
+        ),
+        Node(
+            package='robot_hw',
+            executable='fake_scan.py',
+            name='Sick_Node',
+            output='screen',
+        ),
     ])

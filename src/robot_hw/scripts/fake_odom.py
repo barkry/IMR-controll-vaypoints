@@ -27,7 +27,7 @@ class MockupPublisher(Node):
         self.left_wheel_pub.publish(left_wheel_value)
         self.right_wheel_pub.publish(right_wheel_value)
         
-        self.get_logger().info(f'Publishing: Left Wheel: {left_wheel_value.data}, Right Wheel: {right_wheel_value.data}')
+        # self.get_logger().info(f'Publishing: Left Wheel: {left_wheel_value.data}, Right Wheel: {right_wheel_value.data}')
 
 
     def cmd_vel_callback(self, msg):

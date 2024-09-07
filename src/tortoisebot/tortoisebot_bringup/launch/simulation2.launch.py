@@ -95,11 +95,6 @@ def generate_launch_description():
             },
         ],
     )
-    ydlidar_launch_cmd=IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(ydlidar_launch_dir, 'x2_ydlidar_launch.py')),
-            condition=IfCondition(PythonExpression(['not ', use_sim_time])),
-            launch_arguments={'use_sim_time':use_sim_time}.items())
     joint_state_publisher_node = launch_ros.actions.Node(
         package="joint_state_publisher",
         executable="joint_state_publisher",
@@ -147,9 +142,5 @@ def generate_launch_description():
             differential_drive_node,
             gazebo_launch_cmd,
             camera_node,
-            ydlidar_launch_cmd,
-            
-            
-            
         ]
     )

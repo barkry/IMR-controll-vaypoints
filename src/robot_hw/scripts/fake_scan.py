@@ -10,7 +10,7 @@ class FakeScanPublisher(Node):
 
     def __init__(self):
         super().__init__('fake_scan_publisher')
-        self.publisher_ = self.create_publisher(LaserScan, '/scan', 10)
+        self.publisher_ = self.create_publisher(LaserScan, '/scan1', 10)
         self.timer = self.create_timer(0.1, self.publish_scan)  # Publish every 0.1 seconds
         self.get_logger().info('FakeScanPublisher node started.')
 
@@ -36,7 +36,7 @@ class FakeScanPublisher(Node):
         scan.intensities = [1.0] * 121  # Assuming maximum intensity for simplicity
 
         self.publisher_.publish(scan)
-        self.get_logger().info(f'Publishing fake scan data representing a wall at {wall_distance} meters.')
+        # self.get_logger().info(f'Publishing fake scan data representing a wall at {wall_distance} meters.')
 
 def main(args=None):
     rclpy.init(args=args)

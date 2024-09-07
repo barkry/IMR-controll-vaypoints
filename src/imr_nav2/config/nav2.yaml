@@ -37,7 +37,7 @@ amcl:
     z_max: 0.05
     z_rand: 0.5
     z_short: 0.05
-    scan_topic: /scan1
+    scan_topic: /scan
 
 amcl_map_client:
   ros__parameters:
@@ -129,7 +129,7 @@ controller_server:
       yaw_goal_tolerance: 0.25
     # DWB parameters
     FollowPath:
-      plugin: "dwb_core::DWBLocalPlanner"
+      plugin: "teb_local_planner::TebLocalPlannerROS"
       debug_trajectory_details: True
       min_vel_x: 0.0
       min_vel_y: 0.0
@@ -203,7 +203,7 @@ local_costmap:
         mark_threshold: 0
         observation_sources: scaner
         scan:
-          topic: /scan1
+          topic: /scan
           max_obstacle_height: 2.0
           clearing: True
           marking: True
@@ -239,7 +239,7 @@ global_costmap:
         enabled: True
         observation_sources: scaner
         scan:
-          topic: /scan1
+          topic: /scan
           max_obstacle_height: 2.0
           clearing: True
           marking: True

@@ -44,13 +44,15 @@ class DiffDriveOdometry(Node):
         self.reset_odom_srv = self.create_service(Empty, '/odometry/reset_odometry', self.reset_odometry_callback)
         # Publisher for odometry
         self.odom_pub = self.create_publisher(Odometry, '/odom', 25)
+        self.wheels_pub = self.create_publisher(Float64, '/wheels_velocity', 25)
 
         # TF broadcaster
         self.tf_broadcaster = TransformBroadcaster(self)
 
         # Subscription to cmd_vel to simulate wheel encoder updates
-        self.cmd_vel_sub = self.create_subscription(Twist, '/cmd_vel1', self.cmd_vel_callback, 10)
-
+        self.cmd_vel_sub = self.create_subscription(Twist, '/cmd_vel', self.cmd_vel_callback, 10)
+        self.left_encoder_sub = self.create_subscription(Float64, '/encoders/left', self.left_encoder_callback, 10)
+        self.right_encoder_sub = self.create_subscription(Float64, '/encoders/right', self.right_encoder_callback, 10)
         # Timer to update odometry at 10 Hz
         self.timer = self.create_timer(0.1, self.update_odometry)
 
@@ -94,7 +96,7 @@ class DiffDriveOdometry(Node):
         odom = Odometry()
         odom.header.stamp = self.get_clock().now().to_msg()
         odom.header.frame_id = 'odom'
-        odom.child_frame_id = 'base_link'
+        odom.child_frame_id = 'map'
 
     # Set the position
         odom.pose.pose.position.x = self.x
@@ -139,6 +141,18 @@ class DiffDriveOdometry(Node):
         map_to_odom = TransformStamped()
         map_to_odom.header.stamp = self.get_clock().now().to_msg()
         map_to_odom.header.frame_id = 'map'
+        
+        
+        map_to_odom.transform.translation.x = self.x
+        map_to_odom.transform.translation.y = self.y
+        map_to_odom.transform.translation.z = 0.0
+
+    # Set the orientation
+        map_to_odom.transform.rotation.x = quaternion[0]
+        map_to_odom.transform.rotation.y = quaternion[1]
+        map_to_odom.transform.rotation.z =  quaternion[2]   
+        map_to_odom.transform.rotation.w = quaternion[3]
+
         map_to_odom.child_frame_id = 'odom'
 
         self.tf_broadcaster.sendTransform(map_to_odom)
@@ -156,8 +170,8 @@ class DiffDriveOdometry(Node):
         v = twist.linear.x
         omega = twist.angular.z
 
-        v_l = (2 * v - omega * self.wheel_base) / (2 * self.wheel_radius)
-        v_r = (2 * v + omega * self.wheel_base) / (2 * self.wheel_radius)
+        v_l = (2 * v - omega * self.wheel_base) / (2 * math.pi*self.wheel_radius)
+        v_r = (2 * v + omega * self.wheel_base) / (2 * math.pi*self.wheel_radius)
 
         return v_l, v_r
 
